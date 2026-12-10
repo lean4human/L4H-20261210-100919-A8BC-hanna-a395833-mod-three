@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$",
+      "id": "integer-series",
+      "lean_fragment": "∀ (A : PowerSeries ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "initial-coefficients",
+      "lean_fragment": "coeff 0 A = 1 → coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalization $a(0)=1$ makes $A(x)$ invertible in $\\mathbb{Z}[[x]]$. The inner series $x/A(x)^{2n-1}$ has zero constant term, so the formal substitution is defined.",
+      "id": "formal-substitution",
+      "lean_fragment": "X * invOfUnit A 1 ^ (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and the following coefficient identity for every integer $n>1$.\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^{2n-1}}\\right)=0.$$",
+      "id": "diagonal-equation",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), coeff 0 A = 1 → coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 0\\pmod{3}$ for every integer $n\\ge 2$.",
+      "id": "modulo-three-conclusion",
+      "lean_fragment": "(∀ n : ℕ, 1 < n → coeff n (A.subst (X * invOfUnit A 1 ^ (2 * n - 1))) = 0) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full congruence as divisibility of all coefficients in degrees at least two under the defining diagonal equation.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A395833 COMMENTS item 2. TrureTuring supplied the fixed Lean proof and the existence and uniqueness results.",
+      "motivation": "Hanna’s OEIS entry asks which coefficients of the normalized series vanish modulo three. The two initial coefficients then determine the full reduction.",
+      "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and the following coefficient identity for every integer $n>1$.\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^{2n-1}}\\right)=0.$$\n\nProve that $a(n)\\equiv 0\\pmod{3}$ for every integer $n\\ge 2$.",
+      "title": "Hanna’s modulo 3 conjecture for OEIS A395833"
+    },
+    "zh": {
+      "contribution": "Lean 目标在原生成方程和归一化条件下，要求二次及以上所有系数均被 3 整除，覆盖原猜想的全部指标。",
+      "credit": "Paul D. Hanna 在 OEIS A395833 的 COMMENTS 第二条提出猜想。TrureTuring 给出了固定版本的 Lean 证明，并构造了满足定义的唯一整数级数。",
+      "motivation": "Hanna 在 OEIS A395833 中问归一化生成级数从二次项起的系数是否都被 3 整除。结合前两项，这确定了整个级数的模 3 化简。",
+      "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ 满足 $a(0)=a(1)=1$，且对每个整数 $n>1$，有下列系数等式。\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^{2n-1}}\\right)=0.$$\n\n证明对每个整数 $n\\ge 2$，都有 $a(n)\\equiv 0\\pmod{3}$。",
+      "title": "Hanna 的 OEIS A395833 模 3 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100919-A8BC-hanna-a395833-mod-three",
+  "review_scope": {
+    "boundary_cases": "Degrees 0 and 1 are fixed by normalization. Degree 2 is the first instance of both the defining equation and the congruence.",
+    "correspondence": {
+      "conclusion": "Every coefficient at index n≥2 in the normalized series is divisible by the integer 3, as asserted positively in the frozen target.",
+      "correspondence": "The Lean binders range over PowerSeries ℤ and natural indices. The inequality guards match the source bounds, and invOfUnit together with X models the quotient.",
+      "definitions": "A is the ordinary formal power series with integer coefficients a(n). OFFSET starts at zero and the normalization a(0)=a(1)=1 is displayed in EXAMPLE.",
+      "hypotheses": "For every n>1, the degree-n coefficient in A composed with x/A(x)^(2n−1) vanishes. The constant term one makes inversion legitimate.",
+      "reviewer": "site-review-DDzGjNWIpxXOMC_yncmdFaZTnVMzNuEerwwQ3nhRcFw",
+      "scope": "The full second COMMENTS item is covered. The first COMMENTS item asks whether 2n−1 divides a(n) for every n≥1 and has its own permanent topic.",
+      "source_statement": "OEIS A395833 COMMENTS item 2 conjectures that a(n) is zero modulo 3 for every n≥2. NAME gives the generating equation."
+    },
+    "dependencies": "The frozen target imports Mathlib substitution and inversion. The cited answer uses TrureTuring generating_unique and hanna_conjecture_a395833 at the recorded revision.",
+    "domains": "The coefficient ring is ℤ and the series is ordinary and formal. Both guarded integer-index ranges in the manuscript lie in ℕ.",
+    "nonvacuity": "At parameter 3, generating_equation gives a witness and generating_unique gives uniqueness. The parameterized exponent specializes to 2n−1 on the guarded range.",
+    "preparer": "site-publication-8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
+    "reviewer": "site-review-DDzGjNWIpxXOMC_yncmdFaZTnVMzNuEerwwQ3nhRcFw",
+    "source_sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a",
+    "target_digest": "42b0783377784c609cacee1e970b8515f0cc2945c80082f6cf63f5f546144a04"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A395833, COMMENTS, second entry, “Conjecture: a(n) == 0 (mod 3) for n >= 2.” The NAME gives the generating equation. OFFSET and EXAMPLE give the starting index and normalization.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring proves the congruence for all indices from 2 onward. Its construction and uniqueness theorem at parameter 3 identify the formalized series with the normalized OEIS series.",
+    "revision": "8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
+    "sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a"
+  },
+  "source_digest": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a",
+  "sources": {
+    "README.md": {
+      "sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), coeff 0 A = 1 → coeff 1 A = 1 →\n    (∀ n : ℕ, 1 < n → coeff n (A.subst (X * invOfUnit A 1 ^ (2 * n - 1))) = 0) →\n    ∀ n : ℕ, 2 ≤ n → (3 : ℤ) ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "42b0783377784c609cacee1e970b8515f0cc2945c80082f6cf63f5f546144a04"
+  },
+  "target_id": "proposition"
+}

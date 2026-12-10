@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS OFFSET starts at zero, and the displayed ordinary series begins with a constant term followed by its degree-one term.",
+      "clause": "integer-series",
+      "conclusion": "For any series satisfying those conditions, the conclusion concerns the integer coefficients of that same series at every index at least two.",
+      "definitions": "The ordinary generating series has integer coefficients. PowerSeries ℤ models that ring and coeff j A gives the coefficient of degree j.",
+      "dependencies": "The target uses Mathlib formal power series over ℤ. The fixed construction and uniqueness identify the normalized series described by the OEIS entry.",
+      "hypotheses": "The binder is followed by the two initial coefficients and the entire diagonal equation as antecedents on the same series A.",
+      "nonvacuity": "At parameter three, the fixed generating_equation furnishes an integer series satisfying both initial conditions and the diagonal equation.",
+      "quantifiers": "The outer universal binder ranges over integer formal power series, with coefficient indices in the natural numbers starting at zero.",
+      "scope_and_credit": "The generating series and index convention come from Paul D. Hanna’s OEIS A395833. TrureTuring formalizes its defining construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one fall outside the diagonal condition and the congruence. They enter the target through their specified initial values.",
+      "clause": "initial-coefficients",
+      "conclusion": "The two unit coefficients fix the normalization of the series whose coefficients in all higher degrees must be divisible by three.",
+      "definitions": "The initial terms in the OEIS data with offset zero are a(0) and a(1). The EXAMPLE shows them as the terms 1 and x.",
+      "dependencies": "The unit constant coefficient permits inversion in PowerSeries ℤ. Both initial equalities are used by the fixed generating_unique statement.",
+      "hypotheses": "The target requires coeff 0 A = 1 and coeff 1 A = 1 separately, as shown by the source example and the program initial values.",
+      "nonvacuity": "The two equalities hold for generatingSeries 3 by the first two components of generating_equation at parameter three.",
+      "quantifiers": "Every candidate series in the outer binder must meet both pointwise equalities at indices zero and one before the implication is used.",
+      "scope_and_credit": "The normalized initial values follow from Hanna’s OFFSET, DATA and EXAMPLE sections and are also explicit in the PARI program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest eligible n is two, where the exponent is three. The natural-number subtraction is ordinary integer subtraction in the quantified range.",
+      "clause": "formal-substitution",
+      "conclusion": "The coefficient in the diagonal antecedent is taken from the formal composition of A with this substitution argument in the integer series ring.",
+      "definitions": "The expression x divided by A(x) to the power 2n−1 is x times the same power of the inverse series. Lean uses invOfUnit A 1 for that inverse.",
+      "dependencies": "The target imports Mathlib’s substitution and inverse modules. The fixed upstream coefficient calculation at lines 138–143 also records the zero constant coefficient condition.",
+      "hypotheses": "The frozen constant term equality gives constantCoeff A = 1, making A a unit. Multiplication by X then gives a substitution argument with constant term zero.",
+      "nonvacuity": "The generating_equation witness has unit constant term, and every corresponding substitution argument has zero constant coefficient because it contains a factor X.",
+      "quantifiers": "The displayed substitution is taken separately at every natural number n with 1 < n, so its exponent may depend on the coefficient index.",
+      "scope_and_credit": "This is the formal-series interpretation of the quotient in Hanna’s NAME and EXAMPLE sections. The choice of Lean inverse operator is part of the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required vanishing is at degree two in the exponent-three substitution, as illustrated by the n=2 row of OEIS EXAMPLE.",
+      "clause": "diagonal-equation",
+      "conclusion": "The diagonal equation is an assumption identifying the normalized generating series, and the final implication asserts divisibility of its original coefficients.",
+      "definitions": "The notation [x^n] extracts the coefficient of degree n from A composed with x times the inverse of A raised to 2n−1.",
+      "dependencies": "The Lean fragment uses coeff, subst and invOfUnit. The fixed generating_unique statement at p=3 identifies any series satisfying this antecedent and the normalization.",
+      "hypotheses": "For each n in the diagonal range, the coefficient equals zero as an integer. The outer series also has both prescribed initial coefficients.",
+      "nonvacuity": "The fixed generating_equation at p=3 supplies the equation. Its exponent (3−1)(n−1)+1 equals 2n−1 for n>1.",
+      "quantifiers": "The equation holds for every natural index n greater than one and is a single universal antecedent. The same n chooses the exponent and the coefficient degree.",
+      "scope_and_credit": "Hanna’s NAME and EXAMPLE provide this generating equation for A395833. It fixes the common series used by both conjectures in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The congruence includes n=2, where the source lists a(2)=3, and continues without an upper bound. The normalized degrees zero and one are outside its range.",
+      "clause": "modulo-three-conclusion",
+      "conclusion": "The positive proposition is (3 : ℤ) ∣ coeff n A for every n at least two, exactly the second conjecture in OEIS A395833 COMMENTS.",
+      "definitions": "The term a(n) is coeff n A. The congruence of this integer to zero modulo three is equivalent to the integer divisibility of coeff n A by three.",
+      "dependencies": "The fixed hanna_conjecture_a395833 proves (3 : ℤ) ∣ a 3 n under 2 ≤ n, and generatingSeries 3 is the power series with coefficients a 3.",
+      "hypotheses": "The conclusion follows from the normalization and the full diagonal equation for the same series A. No additional index restriction is imposed beyond n≥2.",
+      "nonvacuity": "The normalized generatingSeries 3 from generating_equation satisfies the antecedent, and generating_unique identifies the OEIS series with it.",
+      "quantifiers": "The conclusion is universally quantified over every natural number n at least two, for each integer series satisfying all of the antecedents.",
+      "scope_and_credit": "Paul D. Hanna posed the modulo-three clause at COMMENTS item 2 and TrureTuring supplied its full Lean proof. COMMENTS item 1 has its own separate topic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88f3e4c1bc0733932080ab983cbf52d530723840fdc92c01f0ee1d65c210a998",
+  "repository": "lean4human/L4H-20261210-100919-A8BC-hanna-a395833-mod-three",
+  "reviewer_operation": "site-review-DDzGjNWIpxXOMC_yncmdFaZTnVMzNuEerwwQ3nhRcFw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A395833 NAME and EXAMPLE give the integer generating series and its diagonal vanishing identity for n>1. DATA, OFFSET, EXAMPLE and PROG fix the initial pair a(0)=a(1)=1. COMMENTS item 2 asks for divisibility by 3 at every n≥2, which is the full conclusion of the frozen target. The first COMMENTS item has its own divisor 2n−1 and starts at n≥1. It has a separate permanent topic. AUTHOR identifies Paul D. Hanna and dates the entry 7 May 2026. The fixed TrureTuring construction supplies existence and uniqueness at p=3 and its named theorem gives the complete positive conclusion.",
+  "source_digest": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a",
+  "target_id": "proposition"
+}
