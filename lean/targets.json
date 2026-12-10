@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100919-A8BC-hanna-a395833-mod-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and the following coefficient identity for every integer $n>1$.\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^{2n-1}}\\right)=0.$$\n\nProve that $a(n)\\equiv 0\\pmod{3}$ for every integer $n\\ge 2$.",
+          "title": "Hanna’s modulo 3 conjecture for OEIS A395833",
+          "value": "The conjecture identifies the entire generating series modulo $3$ with $1+x$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{j\\ge 0}a(j)x^j\\in\\mathbb{Z}[[x]]$ 满足 $a(0)=a(1)=1$，且对每个整数 $n>1$，有下列系数等式。\n\n$$[x^n]A\\!\\left(\\frac{x}{A(x)^{2n-1}}\\right)=0.$$\n\n证明对每个整数 $n\\ge 2$，都有 $a(n)\\equiv 0\\pmod{3}$。",
+          "title": "Hanna 的 OEIS A395833 模 3 猜想",
+          "value": "该猜想将整个生成级数模 $3$ 的结果确定为 $1+x$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A395833, COMMENTS, second entry, “Conjecture: a(n) == 0 (mod 3) for n >= 2.” The NAME gives the generating equation. OFFSET and EXAMPLE give the starting index and normalization.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring proves the congruence for all indices from 2 onward. Its construction and uniqueness theorem at parameter 3 identify the formalized series with the normalized OEIS series.",
+        "revision": "8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
+        "sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a"
+      },
+      "state": "preparing",
+      "target_digest": "42b0783377784c609cacee1e970b8515f0cc2945c80082f6cf63f5f546144a04"
+    }
+  }
 }
