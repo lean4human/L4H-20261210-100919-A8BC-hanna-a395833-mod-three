@@ -24,6 +24,30 @@
           "value": "该猜想将整个生成级数模 $3$ 的结果确定为 $1+x$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees 0 and 1 are fixed by normalization. Degree 2 is the first instance of both the defining equation and the congruence.",
+        "correspondence": {
+          "conclusion": "Every coefficient at index n≥2 in the normalized series is divisible by the integer 3, as asserted positively in the frozen target.",
+          "correspondence": "The Lean binders range over PowerSeries ℤ and natural indices. The inequality guards match the source bounds, and invOfUnit together with X models the quotient.",
+          "definitions": "A is the ordinary formal power series with integer coefficients a(n). OFFSET starts at zero and the normalization a(0)=a(1)=1 is displayed in EXAMPLE.",
+          "hypotheses": "For every n>1, the degree-n coefficient in A composed with x/A(x)^(2n−1) vanishes. The constant term one makes inversion legitimate.",
+          "reviewer": "site-review-DDzGjNWIpxXOMC_yncmdFaZTnVMzNuEerwwQ3nhRcFw",
+          "scope": "The full second COMMENTS item is covered. The first COMMENTS item asks whether 2n−1 divides a(n) for every n≥1 and has its own permanent topic.",
+          "source_statement": "OEIS A395833 COMMENTS item 2 conjectures that a(n) is zero modulo 3 for every n≥2. NAME gives the generating equation."
+        },
+        "dependencies": "The frozen target imports Mathlib substitution and inversion. The cited answer uses TrureTuring generating_unique and hanna_conjecture_a395833 at the recorded revision.",
+        "domains": "The coefficient ring is ℤ and the series is ordinary and formal. Both guarded integer-index ranges in the manuscript lie in ℕ.",
+        "evidence": {
+          "audit_sha256": "5504958c34cbe84da291255d20e0a716b789865605b14d757e1187568a922d96",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88f3e4c1bc0733932080ab983cbf52d530723840fdc92c01f0ee1d65c210a998"
+        },
+        "nonvacuity": "At parameter 3, generating_equation gives a witness and generating_unique gives uniqueness. The parameterized exponent specializes to 2n−1 on the guarded range.",
+        "preparer": "site-publication-8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
+        "reviewer": "site-review-DDzGjNWIpxXOMC_yncmdFaZTnVMzNuEerwwQ3nhRcFw",
+        "source_sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a",
+        "target_digest": "42b0783377784c609cacee1e970b8515f0cc2945c80082f6cf63f5f546144a04"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "8a0e4a14d6867a04b4c7ebc770b0729599f10f20",
         "sha256": "a0b83f841879207b2a625c5d7e39aa0224a3f81d113387c8f2f80afd20ab444a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42b0783377784c609cacee1e970b8515f0cc2945c80082f6cf63f5f546144a04"
     }
   }
